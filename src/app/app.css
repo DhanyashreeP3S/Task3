@@ -1,0 +1,15 @@
+
+.menubar{
+  border: 2px solid ;
+ /* color: white !important; */
+ /* background-color: rgba(17, 17, 177, 0.71); */
+}
+
+::ng-deep .home-menu-item > .p-menuitem-link {
+  color: red; /* Change to any color you want */
+  font-weight: bold; /* Optional */
+}
+
+
+
+

@@ -1,0 +1,472 @@
+<!-- <p>table works!</p> -->
+<div class="card">
+  <p-treetable
+    [value]="files"
+    [columns]="cols"
+    [paginator]="true"
+    [rows]="5"
+    [rowsPerPageOptions]="[5, 10, 25]"
+    [scrollable]="true"
+    [tableStyle]="{ 'min-width': '50rem' }"
+  >
+    <ng-template #header let-columns>
+      <tr>
+        <th *ngFor="let col of columns">
+          {{ col.header }}
+        </th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-rowNode let-rowData="rowData" let-columns="columns">
+      <tr [ttRow]="rowNode">
+        <td *ngFor="let col of columns; let i = index">
+          <p-treetable-toggler [rowNode]="rowNode" *ngIf="i === 0" />
+          {{ rowData[col.field] }}
+        </td>
+      </tr>
+    </ng-template>
+  </p-treetable>
+</div>
+
+<!-- heading  -->
+<p-divider />
+<div>
+  <div class="card">
+    <div class="flex mb-4 gap-2 justify-end">
+      <p-button
+        (onClick)="active = '0'"
+        [rounded]="true"
+        label="1"
+        styleClass="w-8 h-8 p-0"
+        [outlined]="active !== '0'"
+      />
+      <p-button
+        (onClick)="active = '1'"
+        [rounded]="true"
+        label="2"
+        styleClass="w-8 h-8 p-0"
+        [outlined]="active !== '1'"
+      />
+      <p-button
+        (onClick)="active = '2'"
+        [rounded]="true"
+        label="3"
+        styleClass="w-8 h-8 p-0"
+        [outlined]="active !== '2'"
+      />
+    </div>
+
+    <p-accordion [(value)]="active">
+      <p-accordion-panel value="0">
+        <p-accordion-header>Header I</p-accordion-header>
+        <p-accordion-content>
+          <p class="m-0">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+            incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+            exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure
+            dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+            Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt
+            mollit anim id est laborum.
+          </p>
+        </p-accordion-content>
+      </p-accordion-panel>
+      <p-accordion-panel value="1">
+        <p-accordion-header>Header II</p-accordion-header>
+        <p-accordion-content>
+          <p class="m-0">
+            Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque
+            laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi
+            architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas
+            sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione
+            voluptatem sequi nesciunt. Consectetur, adipisci velit, sed quia non numquam eius modi.
+          </p>
+        </p-accordion-content>
+      </p-accordion-panel>
+      <p-accordion-panel value="2">
+        <p-accordion-header>Header III</p-accordion-header>
+        <p-accordion-content>
+          <p class="m-0">
+            At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium
+            voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint
+            occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt
+            mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et
+            expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque
+            nihil impedit quo minus.
+          </p>
+        </p-accordion-content>
+      </p-accordion-panel>
+    </p-accordion>
+  </div>
+</div>
+
+<p-divider />
+<div class="mb-4 ps-6">
+  <p-card [style]="{ width: '400px', overflow: 'hidden' }">
+    <ng-template #header>
+      <img alt="Card" class="w-full" src="https://primefaces.org/cdn/primeng/images/card-ng.jpg" />
+    </ng-template>
+    <ng-template #title> Advanced-Card </ng-template>
+    <ng-template #subtitle> Card-Subtitle </ng-template>
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipisicing elit. Inventore sed consequuntur error
+      repudiandae numquam deserunt quisquam repellat libero asperiores earum nam nobis, culpa
+      ratione quam perferendis esse, cupiditate neque quas!
+    </p>
+    <ng-template #footer> </ng-template>
+  </p-card>
+</div>
+
+<div style="width: 300px; margin-left: 20px">
+  <p-fieldset legend="fieldset" [toggleable]="true">
+    <p>Lorem ipsum dolor sit amet...lorem100</p>
+  </p-fieldset>
+</div>
+
+<div class="card flex justify-center">
+  <p-stepper [(value)]="activeStep" class="basis-[40rem]">
+    <p-step-list>
+      <p-step [value]="1" class="flex flex-row flex-auto gap-2">
+        <ng-template #content let-activateCallback="activateCallback" let-value="value">
+          <button
+            class="bg-transparent border-0 inline-flex flex-col gap-2"
+            (click)="activateCallback()"
+          >
+            <span
+              class="rounded-full border-2 w-12 h-12 inline-flex items-center justify-center"
+              [ngClass]="{
+                'bg-primary text-primary-contrast border-primary': value <= activeStep,
+                'border-surface': value > activeStep
+              }"
+            >
+              <i class="pi pi-user"></i>
+            </span>
+          </button>
+        </ng-template>
+      </p-step>
+
+      <p-step [value]="2" class="flex flex-row flex-auto gap-2">
+        <ng-template #content let-activateCallback="activateCallback" let-value="value">
+          <button
+            class="bg-transparent border-0 inline-flex flex-col gap-2"
+            (click)="activateCallback()"
+          >
+            <span
+              class="rounded-full border-2 w-12 h-12 inline-flex items-center justify-center"
+              [ngClass]="{
+                'bg-primary text-primary-contrast border-primary': value <= activeStep,
+                'border-surface': value > activeStep
+              }"
+            >
+              <i class="pi pi-star"></i>
+            </span>
+          </button>
+        </ng-template>
+      </p-step>
+
+      <p-step [value]="3" class="flex flex-row flex-auto gap-2">
+        <ng-template #content let-activateCallback="activateCallback" let-value="value">
+          <button
+            class="bg-transparent border-0 inline-flex flex-col gap-2"
+            (click)="activateCallback()"
+          >
+            <span
+              class="rounded-full border-2 w-12 h-12 inline-flex items-center justify-center"
+              [ngClass]="{
+                'bg-primary text-primary-contrast border-primary': value <= activeStep,
+                'border-surface': value > activeStep
+              }"
+            >
+              <i class="pi pi-id-card"></i>
+            </span>
+          </button>
+        </ng-template>
+      </p-step>
+    </p-step-list>
+
+    <p-step-panels>
+      <p-step-panel [value]="1">
+        <ng-template #content let-activateCallback="activateCallback">
+          <form
+            #form="ngForm"
+            class="flex flex-col gap-2 mx-auto"
+            style="min-height: 16rem; max-width: 20rem"
+          >
+            <div class="text-center mt-4 mb-4 text-xl font-semibold">Create your account</div>
+            <div class="field">
+              <input
+                #nameCtrl="ngModel"
+                 [pAutoFocus]="true"
+                name="name"
+                required
+                [(ngModel)]="name"
+                pInputText
+                id="input"
+                type="text"
+                tooltipPosition="top"
+                placeholder="Name"
+                fluid
+              />
+            </div>
+            <div *ngIf="nameCtrl.invalid && nameCtrl.touched" class="text-red-600 text-sm">
+              Name is required.
+            </div>
+            <div class="field">
+              <input
+                #emailCtrl="ngModel"
+                name="email"
+                required
+                [(ngModel)]="email"
+                pInputText
+                id="email"
+                type="email"
+                placeholder="Email"
+                fluid
+              />
+            </div>
+            <div *ngIf="emailCtrl.invalid && emailCtrl.touched">Email is required.</div>
+            <div class="field">
+              <p-password
+                required
+                name="password1"
+                #passwordCtrl="ngModel"
+                type="text"
+                [(ngModel)]="password1"
+                placeholder="Password"
+                fluid
+              />
+            </div>
+            <div *ngIf="passwordCtrl.invalid && passwordCtrl.touched">Password is required.</div>
+          </form>
+          <div class="flex pt-6 justify-end">
+            <p-button
+              (onClick)="form.valid && activateCallback(2)"
+              [disabled]="form.invalid"
+              label="Next"
+              icon="pi pi-arrow-right"
+              iconPos="right"
+            />
+          </div>
+        </ng-template>
+      </p-step-panel>
+
+      <p-step-panel [value]="2">
+        <ng-template #content let-activateCallback="activateCallback">
+          <div class="flex flex-col gap-2 mx-auto" style="min-height: 16rem; max-width: 24rem">
+            <div class="text-center mt-4 mb-4 text-xl font-semibold">Choose your interests</div>
+            <div class="flex flex-wrap justify-center gap-4">
+              <p-togglebutton [(ngModel)]="option1" onLabel="Nature" offLabel="Nature" />
+              <p-togglebutton [(ngModel)]="option2" onLabel="Art" offLabel="Art" />
+              <p-togglebutton [(ngModel)]="option3" onLabel="Music" offLabel="Music" />
+              <p-togglebutton [(ngModel)]="option4" onLabel="Design" offLabel="Design" />
+              <p-togglebutton [(ngModel)]="option5" onLabel="Photography" offLabel="Photography" />
+              <p-togglebutton [(ngModel)]="option6" onLabel="Movies" offLabel="Movies" />
+              <p-togglebutton [(ngModel)]="option7" onLabel="Sports" offLabel="Sports" />
+              <p-togglebutton [(ngModel)]="option8" onLabel="Gaming" offLabel="Gaming" />
+              <p-togglebutton [(ngModel)]="option9" onLabel="Traveling" offLabel="Traveling" />
+              <p-togglebutton [(ngModel)]="option10" onLabel="Dancing" offLabel="Dancing" />
+            </div>
+          </div>
+          <div class="flex pt-6 justify-between">
+            <p-button
+              (onClick)="activateCallback(1)"
+              label="Back"
+              severity="secondary"
+              icon="pi pi-arrow-left"
+            />
+            <p-button
+              (onClick)="activateCallback(3)"
+              label="Next"
+              icon="pi pi-arrow-right"
+              iconPos="right"
+            />
+          </div>
+        </ng-template>
+      </p-step-panel>
+
+      <p-step-panel [value]="3">
+        <ng-template #content let-activateCallback="activateCallback">
+          <div
+            class="flex flex-col items-center gap-2 mx-auto"
+            style="min-height: 16rem; max-width: 24rem"
+          >
+            <div class="text-center mt-4 mb-4 text-xl font-semibold">
+              Account created successfully
+            </div>
+            <div class="text-center">
+              <img alt="logo" src="https://primefaces.org/cdn/primeng/images/stepper/content.svg" />
+            </div>
+          </div>
+          <div class="flex pt-6 justify-start">
+            <p-button
+              (onClick)="activateCallback(2)"
+              label="Back"
+              severity="secondary"
+              icon="pi pi-arrow-left"
+            />
+          </div>
+        </ng-template>
+      </p-step-panel>
+    </p-step-panels>
+  </p-stepper>
+</div>
+
+<div>Name:{{ name }}</div>
+<div>Email:{{ email }}</div>
+
+<div class="card flex justify-center gap-2">
+  <p-toast />
+  <p-confirmdialog />
+  <p-button (click)="confirm1($event)" label="Save" [outlined]="true" />
+  <p-button (click)="confirm2($event)" label="Delete" severity="danger" [outlined]="true" />
+</div>
+<p-divider />
+
+<div class="card flex justify-center">
+  <p-drawer header="Drawer" [(visible)]="visible" position="full">
+    <p>Name: {{ name }} <p-divider /> Email:{{ email }}</p>
+  </p-drawer>
+  <p-button (click)="visible = true" icon="pi pi-window-maximize" />
+</div>
+
+<div class="card flex flex-wrap gap-6 items-center justify-between">
+    <p-toast />
+    <p-fileupload #fu mode="basic" chooseLabel="Choose" chooseIcon="pi pi-upload" name="demo[]" url="https://www.primefaces.org/cdn/api/upload.php" accept="image/*" maxFileSize="1000000" (onUpload)="onUpload($event)" />
+    <p-button label="Upload" (onClick)="fu.upload()" severity="secondary" />
+</div>
+
+<p-divider />
+
+<div class="card">
+    <p-carousel [value]="products" [numVisible]="3" [numScroll]="3" [circular]="false" [responsiveOptions]="responsiveOptions">
+        <ng-template let-product #item>
+            <div class="border border-surface rounded-border m-2 p-4">
+                <div class="mb-4">
+                    <div class="relative mx-auto">
+                        <img src="https://primefaces.org/cdn/primeng/images/demo/product/{{ product.image }}" [alt]="product.name" class="w-full rounded-border" />
+                        <p-tag [value]="product.inventoryStatus" [severity]="getSeverity(product.inventoryStatus)" class="absolute" [ngStyle]="{ 'left.px': 5, 'top.px': 5 }" />
+                    </div>
+                </div>
+                <div class="mb-4 font-medium">{{ product.name }}</div>
+                <div class="flex justify-between items-center">
+                    <div class="mt-0 font-semibold text-xl">{{ '$' + product.price }}</div>
+                    <span>
+                        <p-button icon="pi pi-heart" severity="secondary" [outlined]="true" />
+                        <p-button icon="pi pi-shopping-cart" styleClass="ml-2" />
+                    </span>
+                </div>
+            </div>
+        </ng-template>
+    </p-carousel>
+</div>
+      <p-carousel [value]="products" [numVisible]="3" [numScroll]="1" [circular]="true" [responsiveOptions]="responsiveOptions" autoplayInterval="3000">
+        <ng-template let-product #item>
+            <div class="border border-surface-200 dark:border-surface-700 rounded m-2 p-4">
+                <div class="mb-4">
+                    <div class="relative mx-auto">
+                        <img src="https://primefaces.org/cdn/primeng/images/demo/product/{{ product.image }}" [alt]="product.name" class="w-full rounded-border" />
+                        <p-tag [value]="product.inventoryStatus" [severity]="getSeverity(product.inventoryStatus)" class="absolute dark:!bg-surface-900" [ngStyle]="{ 'left.px': 5, 'top.px': 5 }" />
+                    </div>
+                </div>
+                <div class="mb-4 font-medium">{{ product.name }}</div>
+                <div class="flex justify-between items-center">
+                    <div class="mt-0 font-semibold text-xl">{{ '$' + product.price }}</div>
+                    <span>
+                        <p-button icon="pi pi-heart" severity="secondary" [outlined]="true" />
+                        <p-button icon="pi pi-shopping-cart" styleClass="ml-2" />
+                    </span>
+                </div>
+            </div>
+        </ng-template>
+    </p-carousel>
+</div> -->
+
+<!-- <div class="card flex justify-center">
+    <p-imagecompare class="sm:!w-96 shadow-lg rounded-2xl">
+        <ng-template #left>
+            <img src="https://primefaces.org/cdn/primevue/images/compare/island1.jpg" />
+        </ng-template>
+        <ng-template #right>
+            <img src="https://primefaces.org/cdn/primevue/images/compare/island2.jpg" />
+        </ng-template>
+    </p-imagecompare>
+</div> -->
+
+<p-divider />
+
+
+
+
+    <div class="card flex flex-wrap justify-center gap-6">
+    <p-overlaybadge value="5">
+        <i class="pi pi-bell" style="font-size: 2rem"></i>
+    </p-overlaybadge>
+
+</div>
+
+<p-divider />
+
+<div  class="card ms-4">
+    <p-button   class="m-2" label="Block" (click)="blockedPanel = true" />
+    <p-button label="Unblock" (click)="blockedPanel = false" />
+    <p-blockui [target]="pnl" [blocked]="blockedPanel" />
+    <p-panel #pnl header="Header" class="mt-6">
+        <p class="m-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
+            cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+    </p-panel>
+</div>
+
+
+<p-divider />
+
+<div class="card flex items-center gap-2 ms-10 flex-wrap">
+    <p-chip label="Action" [removable]="true" />
+    <p-chip label="Comedy"[removable]="true"  />
+    <p-chip label="Mystery"[removable]="true"  />
+    <p-chip label="Thriller" [removable]="true" />
+</div>
+
+<p-divider />
+
+<p>MeterGroup</p>
+
+<div class="card">
+    <p-metergroup [value]="value" labelPosition="start">
+        <ng-template #label>
+            <div class="flex flex-wrap gap-4">
+                <ng-container *ngFor="let meterItem of value; let index = index">
+                    <p-card class="flex-1" styleClass="border border-surface shadow-none">
+                        <div class="flex justify-between gap-8">
+                            <div class="flex flex-col gap-1">
+                                <span class="text-surface-500 dark:text-surface-400 text-sm">{{ meterItem.label }}</span>
+                                <span class="font-bold text-lg">{{ meterItem.value }}%</span>
+                            </div>
+                            <span class="w-8 h-8 rounded-full inline-flex justify-center items-center text-center" [style]="{ 'background-color': meterItem.color1, color: '#ffffff' }">
+                                <i [class]="meterItem.icon"></i>
+                            </span>
+                        </div>
+                    </p-card>
+                </ng-container>
+            </div>
+        </ng-template>
+        <ng-template #meter let-value let-class="class" let-width="size">
+            <span [class]="class" [style]="{ background: 'linear-gradient(to right, ' + value.color1 + ', ' + value.color2 + ')', width: width }"></span>
+        </ng-template>
+        <ng-template #start let-totalPercent="totalPercent">
+            <div class="flex justify-between mt-4 mb-2 relative">
+                <span>Storage</span>
+                <span [style]="{ width: totalPercent + '%' }" class="absolute text-right">{{ totalPercent }}%</span>
+                <span class="font-medium">1TB</span>
+            </div>
+        </ng-template>
+        <ng-template #end>
+            <div class="flex justify-between mt-4">
+                <p-button label="Manage Storage" [outlined]="true" size="small" />
+                <p-button label="Update Plan" size="small" />
+            </div>
+        </ng-template>
+    </p-metergroup>
+</div>
+
+
+<p-divider />

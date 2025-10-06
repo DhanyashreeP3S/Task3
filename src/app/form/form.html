@@ -1,0 +1,127 @@
+<p>form works!</p>
+
+<p-toast />
+<div class="w-full flex items-center justify-center">
+  <form
+    class="w-100 p-4 flex flex-col gap-8 border-2 justify-around items-center"
+    [formGroup]="exampleForm"
+    (ngSubmit)="onSubmit()"
+  >
+    <span class="flex flex-col gap-1">
+      <p-floatlabel variant="on">
+        <input
+          pInputText
+          [pAutoFocus]="true"
+          type="text"
+
+          formControlName="username"
+          [invalid]="isInvalid('username')"
+        />
+        <label for="on_label">Username</label>
+      </p-floatlabel>
+      @if (isInvalid('username')) {
+      <p-message severity="error" size="small" variant="simple">Username is required.</p-message>
+      }
+    </span>
+
+    <span class="flex flex-col gap-1">
+      <p-floatlabel variant="on">
+        <input
+          pInputText
+          type="email"
+          id="email"
+          formControlName="email"
+          [invalid]="isInvalid('email')"
+        />
+        <label for="on_label">Email</label>
+      </p-floatlabel>
+      @if (isInvalid('email')) { @if (exampleForm.get('email')?.errors?.['required']) {
+      <p-message severity="error" size="small" variant="simple">Email is required.</p-message>
+      } @if (exampleForm.get('email')?.errors?.['email']) {
+      <p-message severity="error" size="small" variant="simple"
+        >Please enter a valid email.</p-message
+      >
+      } }
+    </span>
+
+    <span class="flex flex-col gap-1">
+      <p-multiselect
+        formControlName="country"
+        [invalid]="isInvalid('country')"
+        [options]="cities"
+        [filter]="true"
+        optionLabel="name"
+        placeholder="Select Cities"
+        [maxSelectedLabels]="2"
+        class="w-55"
+      />
+      @if (isInvalid('country')) {
+      <p-message severity="error" size="small" variant="simple">country is required.</p-message>
+      }
+    </span>
+
+    <span>
+      <p-password
+        placeholder="Enter a Password"
+        class="password"
+        [toggleMask]="true"
+        formControlName="password"
+        autocomplete="off"
+      >
+        <ng-template #header>
+          <div class="font-semibold text-xm mb-4">Reset Password</div>
+        </ng-template>
+        <ng-template #footer>
+          <p-divider />
+          <ul class="pl-2 my-0 leading-normal">
+            <li>At least one lowercase</li>
+            <li>At least one uppercase</li>
+            <li>At least one numeric</li>
+            <li>Minimum 8 characters</li>
+          </ul>
+        </ng-template>
+      </p-password>
+      @if (isInvalid('password')) {
+      <p-message severity="error" size="small" variant="simple">Password is required.</p-message>
+      }
+    </span>
+
+    <span>
+      <p-floatlabel variant="on">
+        <p-datepicker formControlName="date" inputId="on_label" showIcon iconDisplay="input" />
+        <label for="on_label">Date</label>
+      </p-floatlabel>
+    </span>
+
+
+    <div class="flex flex-wrap gap-4">
+    <div class="flex items-center">
+        <p-radiobutton name="pizza" formControlName="age" value="Cheese"  inputId="ingredient1" />
+        <label for="ingredient1" class="ml-2">Above 18</label>
+    </div>
+
+    <div class="flex items-center">
+        <p-radiobutton name="pizza" value="Mushroom" formControlName="age" inputId="ingredient2" />
+        <label for="ingredient2" class="ml-2">Below 18</label>
+    </div>
+
+</div>
+
+<div class="card flex justify-center">
+  <p-floatlabel variant="on">
+    <textarea rows="3" cols="30" pTextarea [autoResize]="true"></textarea>
+  </p-floatlabel>
+</div>
+
+<div class="card flex justify-center">
+    <p-togglebutton name="checked" formControlName="checked" onLabel="Locked" offLabel="Unlocked"  onIcon="pi pi-lock" offIcon="pi pi-lock-open" class="w-28" />
+</div>
+@if (check) {
+  <button
+      class="w-35 cursor-pointer h-10 text-white rounded-xl bg-blue-500 shadow-lg shadow-blue-500/50"
+      type="submit">
+      <span>Submit</span>
+    </button>
+  }
+  </form>
+</div>
